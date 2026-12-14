@@ -1,0 +1,7 @@
+{
+  "name": "local-mods",
+  "owner": { "name": "local" },
+  "plugins": [
+    { "name": "define-on-select", "source": "./define-on-select", "description": "Highlight a word or short phrase and its meaning appears above the prompt" }
+  ]
+}
