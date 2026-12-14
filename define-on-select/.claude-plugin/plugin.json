@@ -1,6 +1,6 @@
 {
   "name": "define-on-select",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Highlight a word or short phrase and its definition appears above the prompt",
   "types": "./types/index.d.ts",
   "userConfig": {

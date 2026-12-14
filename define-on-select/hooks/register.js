@@ -36,7 +36,6 @@ export const register = (on, options) => {
     const prompt = String(options.prompt ?? '').trim() || DEFAULT_PROMPT;
     // Module memory: resets on reload, which is fine for a cache.
     const cache = new Map();
-    let isWorking = false; // Claude is mid-response: skip checks
     let seen = ''; // highlight from the previous check
     let still = 0; // how many checks in a row it has stayed the same
     let shown = ''; // term currently defined (or being defined)
@@ -49,16 +48,10 @@ export const register = (on, options) => {
     // Main loop only (agentId absent); subagents don't count.
     on('turn.start', async ($, e, next) => {
         if (e.agentId === undefined) {
-            isWorking = true;
             // Sending a message clears the definition box.
             shown = '';
             await update($, current, () => null);
         }
-        return next(e);
-    });
-    on('turn.complete', ($, e, next) => {
-        if (e.agentId === undefined)
-            isWorking = false;
         return next(e);
     });
     on('session.start', async ($, e, next) => {
@@ -125,7 +118,7 @@ export const register = (on, options) => {
         };
         // Poll Claude Code's own highlight.
         const tick = async () => {
-            if (isWorking || !(await read($, isOn)))
+            if (!(await read($, isOn)))
                 return;
             const sel = await $.ui.selection();
             const text = clean(sel?.text ?? '');
