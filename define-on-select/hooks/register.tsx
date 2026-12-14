@@ -3,12 +3,12 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import type { Definition } from '../types'
 
-const POLL_MS = 500 // cheap local check: "did the highlight change?"
+const POLL_MS = 150 // cheap local check: "did the highlight change?" (fast, to catch drags)
 const MAX_WORDS = 5
 const MAX_CHARS = 60
 const HIDE_MS = 5_000 // box hides 5s after it appears; mouse over it pauses that
 const CONTEXT_CHARS = 600 // text taken on each side of the term
-const SETTLE_CHECKS = 3 // unchanged for 3 checks (~1s) = done highlighting
+const SETTLE_CHECKS = 7 // unchanged for 7 checks (~1s) = done highlighting
 
 const isOn = atom({ plugin: 'define-on-select', key: 'isOn' } as const, true)
 const current = atom({ plugin: 'define-on-select', key: 'current' } as const, null, {
