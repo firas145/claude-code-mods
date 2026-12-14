@@ -1,1 +1,21 @@
-{ "name": "define-on-select", "version": "0.1.1", "description": "Highlight a word or short phrase and its definition appears above the prompt", "types": "./types/index.d.ts" }
+{
+  "name": "define-on-select",
+  "version": "0.2.0",
+  "description": "Highlight a word or short phrase and its definition appears above the prompt",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "model": {
+      "type": "string",
+      "title": "Model",
+      "description": "Model that writes the definitions",
+      "options": ["haiku", "sonnet", "opus"],
+      "default": "haiku"
+    },
+    "prompt": {
+      "type": "string",
+      "title": "Prompt",
+      "description": "How to explain a term (empty = default)",
+      "default": "Explain what a term means to a developer in plain, simple words, like a colleague answering \"what does that mean?\". One or two short sentences, straight to the point. No dictionary style (no \"refers to\", \"is defined as\", part of speech), no preamble, no markdown. Use the passage only to pick the right meaning; never mention the passage, the text or the context."
+    }
+  }
+}

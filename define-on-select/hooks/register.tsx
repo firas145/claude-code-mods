@@ -9,6 +9,10 @@ const MAX_CHARS = 60
 const HIDE_MS = 5_000 // box hides 5s after it appears; mouse over it pauses that
 const CONTEXT_CHARS = 600 // text taken on each side of the term
 const SETTLE_CHECKS = 7 // unchanged for 7 checks (~1s) = done highlighting
+// Defaults; /config changes them (userConfig in plugin.json).
+const DEFAULT_MODEL = 'haiku'
+const DEFAULT_PROMPT =
+  'Explain what a term means to a developer in plain, simple words, like a colleague answering "what does that mean?". One or two short sentences, straight to the point. No dictionary style (no "refers to", "is defined as", part of speech), no preamble, no markdown. Use the passage only to pick the right meaning; never mention the passage, the text or the context.'
 
 const isOn = atom({ plugin: 'define-on-select', key: 'isOn' } as const, true)
 const current = atom({ plugin: 'define-on-select', key: 'current' } as const, null, {
@@ -35,7 +39,9 @@ function startHide($: EngineInterface) {
   hideTimer = $.clock.after(HIDE_MS, () => void close($))
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  const model = String(options.model || DEFAULT_MODEL)
+  const prompt = String(options.prompt ?? '').trim() || DEFAULT_PROMPT
   // Module memory: resets on reload, which is fine for a cache.
   const cache = new Map<string, string>()
   let isWorking = false // Claude is mid-response: skip checks
@@ -108,12 +114,11 @@ export const register: Register = on => {
 
       await show({ term, text: '', isLoading: true })
       const r = await $.model.complete({
-        model: 'haiku',
+        model,
         effort: 'low',
         maxTokens: 150,
         timeoutMs: 15000,
-        system:
-          'Explain what a term means to a developer in plain, simple words, like a colleague answering "what does that mean?". One or two short sentences, straight to the point. No dictionary style (no "refers to", "is defined as", part of speech), no preamble, no markdown. Use the passage only to pick the right meaning; never mention the passage, the text or the context.',
+        system: prompt,
         prompt: `Passage:\n\"\"\"\n${context}\n\"\"\"\n\nDefine "${term}" as used in this passage.`,
       })
       const text = r.isAnswered ? r.text.trim() : `(lookup failed: ${r.reason})`
