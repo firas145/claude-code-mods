@@ -23,5 +23,3 @@ claude plugin install define-on-select --marketplace firas145/claude-code-mods
 ```
 
 In the desktop app: click + next to the prompt box, then Plugins, then Add marketplace with `firas145/claude-code-mods`, then Add plugin.
-
-This repository is private, so installing needs read access on GitHub plus a git credential for github.com on your machine (an SSH key, or `gh auth login` then `gh auth setup-git`).
