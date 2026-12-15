@@ -1,6 +1,6 @@
 {
   "name": "define-on-select",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Highlight a word or short phrase and its definition appears above the prompt",
   "types": "./types/index.d.ts",
   "userConfig": {
@@ -8,7 +8,11 @@
       "type": "string",
       "title": "Model",
       "description": "Model that writes the definitions",
-      "options": ["haiku", "sonnet", "opus"],
+      "options": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
       "default": "haiku"
     },
     "prompt": {
@@ -16,6 +20,20 @@
       "title": "Prompt",
       "description": "How to explain a term (empty = default)",
       "default": "Explain what a term means to a developer in plain, simple words, like a colleague answering \"what does that mean?\". One or two short sentences, straight to the point. No dictionary style (no \"refers to\", \"is defined as\", part of speech), no preamble, no markdown. Use the passage only to pick the right meaning; never mention the passage, the text or the context."
+    },
+    "wordsBefore": {
+      "type": "number",
+      "title": "Words before",
+      "description": "Words of the message read before the term (empty = about 600 characters)",
+      "min": 0,
+      "max": 1000
+    },
+    "wordsAfter": {
+      "type": "number",
+      "title": "Words after",
+      "description": "Words of the message read after the term (empty = about 600 characters)",
+      "min": 0,
+      "max": 1000
     }
   }
 }

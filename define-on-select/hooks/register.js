@@ -3,7 +3,7 @@ const POLL_MS = 150; // cheap local check: "did the highlight change?" (fast, to
 const MAX_WORDS = 5;
 const MAX_CHARS = 60;
 const HIDE_MS = 5000; // box hides 5s after it appears; mouse over it pauses that
-const CONTEXT_CHARS = 600; // text taken on each side of the term
+const CONTEXT_CHARS = 600; // text taken on each side of the term, unless wordsBefore / wordsAfter are set
 const SETTLE_CHECKS = 7; // unchanged for 7 checks (~1s) = done highlighting
 // Defaults; /config changes them (userConfig in plugin.json).
 const DEFAULT_MODEL = 'haiku';
@@ -34,6 +34,13 @@ function startHide($) {
 export const register = (on, options) => {
     const model = String(options.model || DEFAULT_MODEL);
     const prompt = String(options.prompt ?? '').trim() || DEFAULT_PROMPT;
+    // Words of context on each side; unset = CONTEXT_CHARS characters.
+    const words = (v) => {
+        const n = Number(v);
+        return v === undefined || v === null || v === '' || !Number.isFinite(n) || n < 0 ? undefined : Math.floor(n);
+    };
+    const wordsBefore = words(options.wordsBefore);
+    const wordsAfter = words(options.wordsAfter);
     // Module memory: resets on reload, which is fine for a cache.
     const cache = new Map();
     let seen = ''; // highlight from the previous check
@@ -79,8 +86,14 @@ export const register = (on, options) => {
                 const at = body.toLowerCase().indexOf(needle);
                 if (at === -1)
                     continue;
-                const from = Math.max(0, at - CONTEXT_CHARS);
-                return body.slice(from, at + term.length + CONTEXT_CHARS);
+                const end = at + term.length;
+                const before = wordsBefore === undefined
+                    ? body.slice(Math.max(0, at - CONTEXT_CHARS), at)
+                    : wordsBefore === 0 ? '' : body.slice(0, at).split(' ').slice(-wordsBefore - 1).join(' ');
+                const after = wordsAfter === undefined
+                    ? body.slice(end, end + CONTEXT_CHARS)
+                    : wordsAfter === 0 ? '' : body.slice(end).split(' ').slice(0, wordsAfter + 1).join(' ');
+                return before + body.slice(at, end) + after;
             }
             return '';
         };
