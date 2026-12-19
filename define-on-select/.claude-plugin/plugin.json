@@ -1,9 +1,19 @@
 {
   "name": "define-on-select",
-  "version": "0.4.0",
-  "description": "Highlight a word or short phrase and its definition appears above the prompt",
+  "version": "0.5.0",
+  "description": "Highlight a word or short phrase and its definition appears above the prompt, by itself or on ctrl+alt+d",
   "types": "./types/index.d.ts",
   "userConfig": {
+    "auto": {
+      "type": "string",
+      "title": "Automatic",
+      "description": "Define a highlight by itself once it stays still for about 1s (off = only ctrl+alt+d or /define)",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
     "model": {
       "type": "string",
       "title": "Model",
